@@ -122,14 +122,14 @@ dependencies:
   source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.15/aspnetcore-runtime-10.0.15-linux-x64.tar.gz
   source_sha256: '029d600b47d8e1676fbb652b8d1564bc76167bbbac5b8c3004a2bd3c33e55ee5'
 - name: dotnet-aspnetcore
-  version: 11.0.0
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_11.0.0_linux_x64_cflinuxfs4_ed944575.tar.xz
-  sha256: ed944575f7e71040c41f3ef46e7f441f6324b683d8be30d3b5b058dbced7cd3b
+  version: 11.0.1
+  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_11.0.1_linux_x64_cflinuxfs4_9b4ee8ea.tar.xz
+  sha256: 9b4ee8eadc37385b7ba5c7c18760dcfffec667ff85921c1bb4c97c1c682af9ba
   cf_stacks:
   - cflinuxfs4
   - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0/aspnetcore-runtime-11.0.0-linux-x64.tar.gz
-  source_sha256: f7051f139410e1eb44e7b21cbc42be6437f20139c2f943286d259bf1fb1bb1f5
+  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.1/aspnetcore-runtime-11.0.1-linux-x64.tar.gz
+  source_sha256: 41d0642dc50ef273b7c021ce7c21cc9e708df44c65bba305efcd6223d94b2e0e
 - name: dotnet-runtime
   version: 8.0.21
   uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_8.0.21_linux_x64_any-stack_4961bbf3.tar.xz
@@ -287,7 +287,7 @@ dependencies:
 - name: node
   version: 22.23.5
   uri: https://buildpacks.cloudfoundry.org/dependencies/node/node_22.23.5_linux_x64_cflinuxfs4_09edae1a.tgz
-  sha256: 09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6
+  sha256: '09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6'
   cf_stacks:
   - cflinuxfs4
   source: https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.gz
