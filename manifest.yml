@@ -234,14 +234,14 @@ dependencies:
   source: https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-linux-x64.tar.gz
   source_sha256: c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d
 - name: dotnet-sdk
-  version: 11.0.100
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_11.0.100_linux_x64_cflinuxfs4_d8531090.tar.xz
-  sha256: d853109095c75dedc36a71f93b41e640ee6ca3eb51d9acb4e453f346f560c031
+  version: 11.0.101
+  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_11.0.101_linux_x64_cflinuxfs4_6e2c043f.tar.xz
+  sha256: 6e2c043f76373964ed9d1d3072ae0960d6e31b56fc15abf93298d6bd166a3905
   cf_stacks:
   - cflinuxfs4
   - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz
-  source_sha256: 6fdb8822f47ccdba28f507dcd5d92e632d5b99cd27908d6838f0cc575be33baf
+  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+  source_sha256: 1cd08a89c9ec94222d3f2fdcc20afa744e1350c3d1f05f491eb294b3a6ccaef4
 - name: libgdiplus
   version: '6.1'
   uri: https://buildpacks.cloudfoundry.org/dependencies/libgdiplus/libgdiplus_6.1_linux_noarch_cflinuxfs3_bb66aa5a.tgz
@@ -287,7 +287,7 @@ dependencies:
 - name: node
   version: 22.23.5
   uri: https://buildpacks.cloudfoundry.org/dependencies/node/node_22.23.5_linux_x64_cflinuxfs4_09edae1a.tgz
-  sha256: 09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6
+  sha256: '09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6'
   cf_stacks:
   - cflinuxfs4
   source: https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.gz
