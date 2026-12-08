@@ -63,6 +63,10 @@ dependency_deprecation_dates:
   name: node
   date: 2025-04-30
   link: https://github.com/nodejs/Release
+- version_line: 24.x.x
+  name: node
+  date: 2028-04-30
+  link: https://github.com/nodejs/Release
 dependencies:
 - name: bower
   version: 1.8.14
@@ -287,7 +291,7 @@ dependencies:
 - name: node
   version: 22.23.5
   uri: https://buildpacks.cloudfoundry.org/dependencies/node/node_22.23.5_linux_x64_cflinuxfs4_09edae1a.tgz
-  sha256: 09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6
+  sha256: '09edae1a0b362b67aae8495cdbf030a49e967bfee56ed4979a7cefd24b4db6b6'
   cf_stacks:
   - cflinuxfs4
   source: https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.gz
