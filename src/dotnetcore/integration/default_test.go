@@ -288,9 +288,6 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 
 			context("with BP_USE_LEGACY_OPENSSL set to `true`", func() {
 				it.Before(func() {
-					// this feature is not available on cflinuxfs3, because the stack already supports the legacy ssl provider
-					SkipOnCflinuxfs3(t)
-
 					var err error
 					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "simple_legacy_openssl"))
 					Expect(err).NotTo(HaveOccurred())
