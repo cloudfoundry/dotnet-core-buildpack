@@ -22,6 +22,7 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			fixture                string
 			name                   string
 			latest10RuntimeVersion string
+			latest10SDKVersion     string
 			latest9RuntimeVersion  string
 			latest8RuntimeVersion  string
 			latest8SDKVersion      string
@@ -33,6 +34,9 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			Expect(err).NotTo(HaveOccurred())
 
 			latest10RuntimeVersion, err = GetLatestDepVersion(t, "dotnet-runtime", "10.0.x")
+			Expect(err).NotTo(HaveOccurred())
+
+			latest10SDKVersion, err = GetLatestDepVersion(t, "dotnet-sdk", "10.0.x")
 			Expect(err).NotTo(HaveOccurred())
 
 			latest9RuntimeVersion, err = GetLatestDepVersion(t, "dotnet-runtime", "9.0.x")
@@ -60,9 +64,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 				deployment, logs, err := platform.Deploy.Execute(name, fixture)
 				Expect(err).NotTo(HaveOccurred())
 
-				Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest8SDKVersion)))
-				Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest8RuntimeVersion)))
-				Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 8")))
+				Expect(logs).To(ContainSubstring("using the default SDK"))
+				Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest10SDKVersion)))
+				Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest10RuntimeVersion)))
+				Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 10")))
 			})
 
 			context("with dotnet sdk 8 in global json", func() {
