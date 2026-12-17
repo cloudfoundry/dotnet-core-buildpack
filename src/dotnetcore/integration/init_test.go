@@ -169,12 +169,6 @@ func ReplaceFileTemplate(t *testing.T, pathToFixture, file, templateVar, replace
 	return os.WriteFile(filepath.Join(pathToFixture, file), data, 0644)
 }
 
-func SkipOnCflinuxfs3(t *testing.T) {
-	if settings.Stack == "cflinuxfs3" {
-		t.Skip("Skipping test not relevant for stack cflinuxfs3")
-	}
-}
-
 func SkipOnCflinuxfs5(t *testing.T) {
 	if settings.Stack == "cflinuxfs5" {
 		t.Skip("Skipping test not relevant for stack cflinuxfs5")
