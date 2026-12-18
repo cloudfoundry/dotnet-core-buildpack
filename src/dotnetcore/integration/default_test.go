@@ -306,10 +306,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			})
 		})
 
-		context("deploying .NET Core 8 self-contained app", func() {
+		context("deploying .NET Core 10 self-contained app", func() {
 			it.Before(func() {
 				var err error
-				fixture, err = switchblade.Source(filepath.Join(fixtures, "self_contained_apps", "self_contained_executable_8.0"))
+				fixture, err = switchblade.Source(filepath.Join(fixtures, "self_contained_apps", "self_contained_executable_10.0"))
 				Expect(err).NotTo(HaveOccurred())
 			})
 
