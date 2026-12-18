@@ -19,14 +19,6 @@ dependency_deprecation_dates:
   name: dotnet-aspnetcore
   date: 2028-11-14
   link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 8.0.x
-  name: dotnet-aspnetcore
-  date: 2026-11-10
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 9.0.x
-  name: dotnet-aspnetcore
-  date: 2026-05-12
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
 - version_line: 10.0.x
   name: dotnet-runtime
   date: 2028-11-14
@@ -35,14 +27,6 @@ dependency_deprecation_dates:
   name: dotnet-runtime
   date: 2028-11-14
   link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 8.0.x
-  name: dotnet-runtime
-  date: 2026-11-10
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 9.0.x
-  name: dotnet-runtime
-  date: 2026-05-12
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
 - version_line: 10.0.x
   name: dotnet-sdk
   date: 2028-11-14
@@ -50,14 +34,6 @@ dependency_deprecation_dates:
 - version_line: 11.0.x
   name: dotnet-sdk
   date: 2028-11-14
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 8.0.x
-  name: dotnet-sdk
-  date: 2026-11-10
-  link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
-- version_line: 9.0.x
-  name: dotnet-sdk
-  date: 2026-05-12
   link: https://dotnet.microsoft.com/platform/support/policy/dotnet-core
 - version_line: 18.x.x
   name: node
@@ -82,42 +58,6 @@ dependencies:
   source: https://registry.npmjs.org/bower/-/bower-1.8.14.tgz
   source_sha256: 00df3dcc6e8b3a4dd7668934a20e60e6fc0c4269790192179388c928553a3f7e
 - name: dotnet-aspnetcore
-  version: 8.0.21
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_8.0.21_linux_x64_any-stack_4bb5e39d.tar.xz
-  sha256: 4bb5e39df052f06c962a4842b6fa874a2f6fdae5a2aa48fe07e73efcd27358fd
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.21/aspnetcore-runtime-8.0.21-linux-x64.tar.gz
-  source_sha256: '08415698df9a1c0d217a69e47f1578b458d2ae3bb4677e0281fadd0209f3745b'
-- name: dotnet-aspnetcore
-  version: 8.0.34
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_8.0.34_linux_x64_cflinuxfs4_ea210220.tar.xz
-  sha256: ea210220fd9f7851b0b1f0d83f13e60c669570ab6e1c6b6fdd5317fd99a2394a
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/8.0.34/aspnetcore-runtime-8.0.34-linux-x64.tar.gz
-  source_sha256: bc67c9341b4df0b4d3e3f0d71682e09af226afe61a4fa316d8b2a7a7eb44fe4f
-- name: dotnet-aspnetcore
-  version: 9.0.10
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_9.0.10_linux_x64_any-stack_df2d17b0.tar.xz
-  sha256: df2d17b0310bf68f4c1339e311b16240506cee3fa86766026db178c78a662db6
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/9.0.10/aspnetcore-runtime-9.0.10-linux-x64.tar.gz
-  source_sha256: 7fd7fd9da1259212c9423d561b059fa45b21bcbcc8e94da15dcca9fa73d71984
-- name: dotnet-aspnetcore
-  version: 9.0.23
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_9.0.23_linux_x64_cflinuxfs4_3cdc2207.tar.xz
-  sha256: 3cdc2207213e0c7ca97fd5823eb64d4b8a71573d02663f5ce587f8efb344d289
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/9.0.23/aspnetcore-runtime-9.0.23-linux-x64.tar.gz
-  source_sha256: 8abaf35cbbbe36605beda7222fc258259df7f5216a64630a1db3384e234663a1
-- name: dotnet-aspnetcore
   version: 10.0.16
   uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-aspnetcore/dotnet-aspnetcore_10.0.16_linux_x64_cflinuxfs4_d8ce63e7.tar.xz
   sha256: d8ce63e776f48166290f140112e0b0487dfe0d6e935dc0134af2d0d1bd7859df
@@ -136,42 +76,6 @@ dependencies:
   source: https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.1/aspnetcore-runtime-11.0.1-linux-x64.tar.gz
   source_sha256: 41d0642dc50ef273b7c021ce7c21cc9e708df44c65bba305efcd6223d94b2e0e
 - name: dotnet-runtime
-  version: 8.0.21
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_8.0.21_linux_x64_any-stack_4961bbf3.tar.xz
-  sha256: 4961bbf317389c67a602e8933ba01d84e10a1d808677fef2f1e7b74cc9dea058
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.21/dotnet-runtime-8.0.21-linux-x64.tar.gz
-  source_sha256: 1d7a338cada885183b54d43247604e05b8719a08861e47dd032e2a3b8171b3ce
-- name: dotnet-runtime
-  version: 8.0.34
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_8.0.34_linux_x64_cflinuxfs4_a866bce5.tar.xz
-  sha256: a866bce5e0bb3c6ccd54cd320681efae3e96d753fd35200bf100f1dd91126611
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.34/dotnet-runtime-8.0.34-linux-x64.tar.gz
-  source_sha256: eeeccf584ed7f114294eb8feec068f995573c9c2fe058294b5f46df46bbbd10c
-- name: dotnet-runtime
-  version: 9.0.10
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_9.0.10_linux_x64_any-stack_8690baad.tar.xz
-  sha256: 8690baadbdde5526c77e33a633ed004ffb18d29bfaab2a11a3a389b9b54bb4f3
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.10/dotnet-runtime-9.0.10-linux-x64.tar.gz
-  source_sha256: 011a9dad66b3cf824e7a61c334b0a97a43cdfbc5121b0d274383f77e2ff67392
-- name: dotnet-runtime
-  version: 9.0.23
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_9.0.23_linux_x64_cflinuxfs4_4631aca5.tar.xz
-  sha256: 4631aca51e79b3676200ac192545d7b867ee6b20d8fe1c9f0edb6773e7aa7e9d
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.23/dotnet-runtime-9.0.23-linux-x64.tar.gz
-  source_sha256: f4432990d4bac34fc97368d94c819cda6e7de502d19ba0cce1853337c7d12690
-- name: dotnet-runtime
   version: 10.0.16
   uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-runtime/dotnet-runtime_10.0.16_linux_x64_cflinuxfs4_1657417d.tar.xz
   sha256: 1657417dd237e140b8f6f5dadd054ba93cd7c0cdad3397ce908f567d127fefd9
@@ -189,42 +93,6 @@ dependencies:
   - cflinuxfs5
   source: https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.1/dotnet-runtime-11.0.1-linux-x64.tar.gz
   source_sha256: 540a901e2f87f7c8728ff63215b001dffb556a6a437702a219c9c23a484e8f70
-- name: dotnet-sdk
-  version: 8.0.415
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_8.0.415_linux_x64_any-stack_d3d85f0c.tar.xz
-  sha256: d3d85f0c923c3997d641a3a4e5795f72ceabca69c37e74b4b0c6bf91e80ffdaf
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.415/dotnet-sdk-8.0.415-linux-x64.tar.gz
-  source_sha256: a18944685e180887e32b9662f31521012a2c11851e63cbb7907f5f12f4a2461e
-- name: dotnet-sdk
-  version: 8.0.428
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_8.0.428_linux_x64_cflinuxfs4_53ac2e40.tar.xz
-  sha256: 53ac2e404b9682ef0ba653e6b2f3e20f52490654dcb1fa38195ca3111f8efacb
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz
-  source_sha256: 6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe
-- name: dotnet-sdk
-  version: 9.0.306
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_9.0.306_linux_x64_any-stack_c1340494.tar.xz
-  sha256: c13404942d854e9238365cc9edcd449fc1cbb5da8d6dd1953cba4e01b5a3315d
-  cf_stacks:
-  - cflinuxfs5
-  - cflinuxfs4
-  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.306/dotnet-sdk-9.0.306-linux-x64.tar.gz
-  source_sha256: 7d64179e044d0ebe709521f760e3c7c7529a8e71e0889cae35181d744ab0228b
-- name: dotnet-sdk
-  version: 9.0.321
-  uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_9.0.321_linux_x64_cflinuxfs4_7544bd07.tar.xz
-  sha256: 7544bd07e5078b37bf242c7c8c679336b89f86c88ed3d7fff126a605e1818676
-  cf_stacks:
-  - cflinuxfs4
-  - cflinuxfs5
-  source: https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.321/dotnet-sdk-9.0.321-linux-x64.tar.gz
-  source_sha256: 67f2b75c347b0fda115fa6c0d72f6ba4e05b9e96824ccc5ce835879a3f053875
 - name: dotnet-sdk
   version: 10.0.405
   uri: https://buildpacks.cloudfoundry.org/dependencies/dotnet-sdk/dotnet-sdk_10.0.405_linux_x64_cflinuxfs4_e18be7dc.tar.xz

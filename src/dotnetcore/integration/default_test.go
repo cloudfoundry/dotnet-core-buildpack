@@ -23,9 +23,6 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			name                   string
 			latest10RuntimeVersion string
 			latest10SDKVersion     string
-			latest9RuntimeVersion  string
-			latest8RuntimeVersion  string
-			latest8SDKVersion      string
 		)
 
 		it.Before(func() {
@@ -37,15 +34,6 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			Expect(err).NotTo(HaveOccurred())
 
 			latest10SDKVersion, err = GetLatestDepVersion(t, "dotnet-sdk", "10.0.x")
-			Expect(err).NotTo(HaveOccurred())
-
-			latest9RuntimeVersion, err = GetLatestDepVersion(t, "dotnet-runtime", "9.0.x")
-			Expect(err).NotTo(HaveOccurred())
-
-			latest8RuntimeVersion, err = GetLatestDepVersion(t, "dotnet-runtime", "8.0.x")
-			Expect(err).NotTo(HaveOccurred())
-
-			latest8SDKVersion, err = GetLatestDepVersion(t, "dotnet-sdk", "8.0.x")
 			Expect(err).NotTo(HaveOccurred())
 		})
 
@@ -70,25 +58,25 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 				Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 10")))
 			})
 
-			context("with dotnet sdk 8 in global json", func() {
+			context("with dotnet sdk 10 in global json", func() {
 				it.Before(func() {
 					var err error
-					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "simple_global_json_8"))
+					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "simple_global_json_10"))
 					Expect(err).NotTo(HaveOccurred())
 				})
 
 				context("when the sdk exists", func() {
 					it.Before(func() {
-						Expect(ReplaceFileTemplate(t, fixture, "global.json", "sdk_version", latest8SDKVersion)).To(Succeed())
+						Expect(ReplaceFileTemplate(t, fixture, "global.json", "sdk_version", latest10SDKVersion)).To(Succeed())
 					})
 
 					it("displays a simple text homepage", func() {
 						deployment, logs, err := platform.Deploy.Execute(name, fixture)
 						Expect(err).NotTo(HaveOccurred())
 
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest8SDKVersion)))
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest8RuntimeVersion)))
-						Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 8")))
+						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest10SDKVersion)))
+						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest10RuntimeVersion)))
+						Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 10")))
 					})
 				})
 
@@ -100,7 +88,7 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 					)
 
 					it.Before(func() {
-						version, err := semver.NewVersion(latest8SDKVersion)
+						version, err := semver.NewVersion(latest10SDKVersion)
 						Expect(err).ToNot(HaveOccurred())
 
 						if version.Patch()%100 != 0 {
@@ -118,10 +106,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 						Expect(err).NotTo(HaveOccurred())
 
 						if proceed {
-							Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest8SDKVersion)))
-							Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest8RuntimeVersion)))
+							Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest10SDKVersion)))
+							Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest10RuntimeVersion)))
 						}
-						Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 8")))
+						Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 10")))
 					})
 				})
 			})
@@ -132,7 +120,7 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "multi_version_sources"))
 					Expect(err).NotTo(HaveOccurred())
 
-					Expect(ReplaceFileTemplate(t, fixture, "global.json", "sdk_version", latest8SDKVersion)).To(Succeed())
+					Expect(ReplaceFileTemplate(t, fixture, "global.json", "sdk_version", latest10SDKVersion)).To(Succeed())
 					Expect(ReplaceFileTemplate(t, fixture, "buildpack.yml", "sdk_version", "2.0.0-preview7")).To(Succeed())
 				})
 
@@ -148,10 +136,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			})
 
 			context("when an app has a Microsoft.AspNetCore.App", func() {
-				context("with version 8", func() {
+				context("with version 10", func() {
 					it.Before(func() {
 						var err error
-						fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "aspnet_package_reference_8"))
+						fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "aspnet_package_reference_10"))
 						Expect(err).NotTo(HaveOccurred())
 					})
 
@@ -159,29 +147,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 						deployment, logs, err := platform.Deploy.Execute(name, fixture)
 						Expect(err).NotTo(HaveOccurred())
 
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-aspnetcore %s", latest8RuntimeVersion)))
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest8RuntimeVersion)))
+						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-aspnetcore %s", latest10RuntimeVersion)))
+						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest10RuntimeVersion)))
 						Expect(logs).To(ContainSubstring("A PackageReference to Microsoft.AspNetCore.App is not necessary when targeting .NET Core 3.0 or higher."))
 						Eventually(deployment).Should(Serve(ContainSubstring("Hello World!")))
-					})
-				})
-			})
-
-			context("when the app has Microsoft.AspNetCore.All", func() {
-				context("with version 8", func() {
-					it.Before(func() {
-						var err error
-						fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "source_8.0"))
-						Expect(err).NotTo(HaveOccurred())
-					})
-
-					it("publishes and runs, installing the a roll forward runtime and aspnetcore versions", func() {
-						deployment, logs, err := platform.Deploy.Execute(name, fixture)
-						Expect(err).NotTo(HaveOccurred())
-
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-sdk %s", latest8SDKVersion)))
-						Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest8RuntimeVersion)))
-						Eventually(deployment).Should(Serve(ContainSubstring("building Web apps with ASP.NET Core")))
 					})
 				})
 			})
@@ -214,40 +183,6 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 
 					Expect(logs).To(ContainSubstring("Installing libgdiplus"))
 					Eventually(deployment).Should(Serve(ContainSubstring("Hello World!")))
-				})
-			})
-
-			context("with .NET Core 8", func() {
-				it.Before(func() {
-					var err error
-					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "source_8.0"))
-					Expect(err).NotTo(HaveOccurred())
-				})
-
-				it("builds and runs successfully", func() {
-					deployment, _, err := platform.Deploy.Execute(name, fixture)
-					Expect(err).NotTo(HaveOccurred())
-
-					Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 8")))
-				})
-			})
-
-			context("with .NET Core 9", func() {
-				it.Before(func() {
-					var err error
-					fixture, err = switchblade.Source(filepath.Join(fixtures, "source_apps", "source_9.0"))
-					Expect(err).NotTo(HaveOccurred())
-				})
-
-				// TODO: dotnet-sdk 9.0.306 crashes with "signal: segmentation fault" during
-				// dotnet publish on cflinuxfs4. Change it.Pend back to it once a fixed SDK
-				// patch is available.
-				it.Pend("builds and runs successfully", func() {
-					deployment, logs, err := platform.Deploy.Execute(name, fixture)
-					Expect(err).NotTo(HaveOccurred())
-
-					Expect(logs).To(ContainSubstring(fmt.Sprintf("Installing dotnet-runtime %s", latest9RuntimeVersion)))
-					Eventually(deployment).Should(Serve(ContainSubstring("building Web apps with ASP.NET Core")))
 				})
 			})
 
@@ -320,7 +255,7 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 			context("with libgdiplus", func() {
 				it.Before(func() {
 					var err error
-					fixture, err = switchblade.Source(filepath.Join(fixtures, "util", "libgdiplus", "bin", "Release", "net8.0", "linux-x64", "publish"))
+					fixture, err = switchblade.Source(filepath.Join(fixtures, "util", "libgdiplus", "bin", "Release", "net10.0", "linux-x64", "publish"))
 					Expect(err).NotTo(HaveOccurred())
 				})
 
@@ -333,10 +268,10 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 				})
 			})
 
-			context("with .NET Core 8", func() {
+			context("with .NET Core 10", func() {
 				it.Before(func() {
 					var err error
-					fixture, err = switchblade.Source(filepath.Join(fixtures, "fde_apps", "fde_8.0"))
+					fixture, err = switchblade.Source(filepath.Join(fixtures, "fde_apps", "fde_10.0"))
 					Expect(err).NotTo(HaveOccurred())
 				})
 
@@ -344,7 +279,7 @@ func testDefault(platform switchblade.Platform, fixtures string) func(*testing.T
 					deployment, _, err := platform.Deploy.Execute(name, fixture)
 					Expect(err).NotTo(HaveOccurred())
 
-					Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 8")))
+					Eventually(deployment).Should(Serve(ContainSubstring("Welcome to .NET 10")))
 				})
 			})
 		})

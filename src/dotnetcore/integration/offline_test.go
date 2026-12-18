@@ -34,7 +34,7 @@ func testOffline(platform switchblade.Platform, fixtures string) func(*testing.T
 			it("builds and runs the app", func() {
 				deployment, _, err := platform.Deploy.
 					WithoutInternetAccess().
-					Execute(name, filepath.Join(fixtures, "fdd_apps", "fdd_8.0"))
+					Execute(name, filepath.Join(fixtures, "fdd_apps", "fdd_10.0"))
 				Expect(err).NotTo(HaveOccurred())
 
 				Eventually(deployment).Should(Serve(ContainSubstring("Welcome")))
