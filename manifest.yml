@@ -129,6 +129,22 @@ dependencies:
   - cflinuxfs4
   source: https://github.com/libunwind/libunwind/releases/download/v1.8.3/libunwind-1.8.3.tar.gz
   source_sha256: be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b
+- name: libunwind
+  version: 1.10.0
+  uri: https://buildpacks.cloudfoundry.org/dependencies/libunwind/libunwind_1.10.0_linux_noarch_cflinuxfs4_f9172d8a.tgz
+  sha256: f9172d8a1102fd277283afcc842579e481894ee6ef77f4e58c14109985f5f64e
+  cf_stacks:
+  - cflinuxfs4
+  source: https://github.com/libunwind/libunwind/releases/download/v1.10.0/libunwind-1.10.0.tar.gz
+  source_sha256: ba20d855c85615a61be2a9372cac3ffd271900804ad372c38b7b34e0c2a07ee4
+- name: libunwind
+  version: 1.10.0
+  uri: https://buildpacks.cloudfoundry.org/dependencies/libunwind/libunwind_1.10.0_linux_noarch_cflinuxfs5_4bf67257.tgz
+  sha256: 4bf67257a0942484e64309cb11836af6d474407df49587bd21f41ac7f8c12b5a
+  cf_stacks:
+  - cflinuxfs5
+  source: https://github.com/libunwind/libunwind/releases/download/v1.10.0/libunwind-1.10.0.tar.gz
+  source_sha256: ba20d855c85615a61be2a9372cac3ffd271900804ad372c38b7b34e0c2a07ee4
 - name: node
   version: 22.24.0
   uri: https://buildpacks.cloudfoundry.org/dependencies/node/node_22.24.0_linux_x64_cflinuxfs4_a2cef4ad.tgz
